@@ -34,7 +34,7 @@ ENMF-I меняет роли пользователей и объектов, и�
 ENMF/
 ├── README.md
 ├── requirements.txt
-├── pyproject.toml
+├── .gitignore
 ├── train.py
 ├── infer.py
 ├── data/
