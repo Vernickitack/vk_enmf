@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from functools import partial
-from urllib.request import urlretrieve
+import ssl
+import certifi
+from urllib.request import urlopen
 from zipfile import ZipFile
 
 import numpy as np
@@ -62,7 +64,12 @@ def read_ratings(filename, folder, encoding):
 
 def download(size):
     filename = f"ml-{size}.zip"
-    urlretrieve("https://files.grouplens.org/datasets/movielens/" + filename, filename)
+    url = "https://files.grouplens.org/datasets/movielens/" + filename
+    context = ssl.create_default_context(cafile=certifi.where())
+
+    with urlopen(url, context=context, timeout=120) as response:
+        with open(filename, "wb") as file:
+            file.write(response.read())
 
 
 def read_movielens(size):
