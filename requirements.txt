@@ -1,0 +1,8 @@
+torch>=2.5
+numpy>=1.26
+pandas>=2.2
+scipy>=1.12
+matplotlib>=3.8
+tensorboard>=2.16
+jupyterlab>=4
+requests>=2.31

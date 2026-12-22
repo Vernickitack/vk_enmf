@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enmf-recommendations"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.5", "numpy>=1.26", "pandas>=2.2", "scipy>=1.12", "tensorboard>=2.16"]
+
+[tool.setuptools]
+py-modules = ["train", "infer"]
+
+[tool.setuptools.packages.find]
+include = ["data*", "models*", "training*"]
+namespaces = true
